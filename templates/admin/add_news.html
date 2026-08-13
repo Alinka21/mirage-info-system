@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}
+Добавить новость
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h1 class="mb-4">
+        Добавить новость
+    </h1>
+
+    <form
+        method="POST"
+        enctype="multipart/form-data">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Заголовок
+            </label>
+
+            <input
+                type="text"
+                name="title"
+                class="form-control"
+                required>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Краткое описание
+            </label>
+
+            <textarea
+                name="short_description"
+                class="form-control"
+                rows="3"
+                required></textarea>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Полный текст новости
+            </label>
+
+            <textarea
+                name="content"
+                class="form-control"
+                rows="7"
+                required></textarea>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Дата публикации
+            </label>
+
+            <input
+                type="date"
+                name="created_at"
+                class="form-control"
+                required>
+
+        </div>
+
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                Изображение новости
+            </label>
+
+            <input
+                type="file"
+                name="image"
+                class="form-control"
+                accept="image/*">
+
+            <div class="form-text">
+                Выберите изображение с компьютера.
+            </div>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="btn btn-primary">
+
+            Добавить новость
+
+        </button>
+
+        <a
+            href="{{ url_for('admin_news') }}"
+            class="btn btn-secondary ms-2">
+
+            Отмена
+
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

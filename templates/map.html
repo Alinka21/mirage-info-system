@@ -1,0 +1,758 @@
+{% extends "base.html" %}
+
+{% block title %}
+Карта ТЦ
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+:root{
+    --wall:#eef2f6;
+    --corridor:#ffffff;
+    --border:#b8c2cc;
+    --shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.map-wrapper{
+    max-width:1300px;
+    margin:auto;
+}
+
+.map-card{
+    border:none;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    background:white;
+}
+
+.map-svg{
+    width:100%;
+    height:auto;
+    background:#fafafa;
+}
+
+.mall-wall{
+    fill:var(--wall);
+    stroke:#7b8794;
+    stroke-width:5;
+}
+
+.mall-corridor{
+    fill:var(--corridor);
+    stroke:#d7dde5;
+    stroke-width:2;
+}
+
+.shop{
+    cursor:pointer;
+}
+
+.shop rect{
+
+    transition:.25s;
+
+}
+
+.shop:hover rect{
+
+    transform:translateY(-4px);
+
+    filter:drop-shadow(0 8px 14px rgba(0,0,0,.25));
+
+}
+
+.shop-name{
+
+    font-size:11px;
+
+    font-weight:bold;
+
+    fill:#343a40;
+
+    pointer-events:none;
+
+}
+
+.shop-room{
+
+    font-size:9px;
+
+    fill:#6c757d;
+
+    pointer-events:none;
+
+}
+
+.infrastructure{
+
+    fill:#6c757d;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.floor-buttons{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.floor-buttons .btn{
+
+    margin:0 6px;
+
+    min-width:120px;
+
+}
+
+.legend{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-top:25px;
+
+}
+
+.legend-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+}
+
+.legend-color{
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:4px;
+
+}
+
+</style>
+
+<div class="container mt-4 mb-5">
+
+<div class="map-wrapper">
+
+<h1 class="text-center">
+
+Интерактивная карта ТЦ «Мираж»
+
+</h1>
+
+<p class="text-center text-muted mb-4">
+
+Выберите этаж и нажмите на магазин.
+
+</p>
+
+<div class="floor-buttons">
+
+{% for floor in floors %}
+
+<a
+href="/map?floor={{ floor.number }}"
+class="btn {% if selected_floor==floor.number %}btn-primary{% else %}btn-outline-primary{% endif %}">
+
+Этаж {{ floor.number }}
+
+</a>
+
+{% endfor %}
+
+</div>
+
+<div class="map-card">
+
+<svg
+class="map-svg"
+viewBox="0 0 1250 760">
+
+<!-- ===========================
+ВНЕШНИЕ СТЕНЫ
+=========================== -->
+
+<polygon
+
+class="mall-wall"
+
+points="
+40,40
+1180,40
+1180,700
+770,700
+770,370
+40,370
+"/>
+
+<!-- ===========================
+ГАЛЕРЕЯ
+=========================== -->
+
+<polygon
+
+class="mall-corridor"
+
+points="
+170,170
+1030,170
+1030,560
+870,560
+870,300
+170,300
+"/>
+
+<text
+
+x="600"
+
+y="230"
+
+text-anchor="middle"
+
+font-size="18"
+
+font-weight="bold"
+
+fill="#6c757d">
+
+ЦЕНТРАЛЬНАЯ ГАЛЕРЕЯ
+
+</text>
+
+<!-- инфраструктура -->
+
+<text class="infrastructure" x="70" y="115">
+
+🚪 Главный вход
+
+</text>
+
+<text class="infrastructure" x="900" y="340">
+
+🛗 Лифт
+
+</text>
+
+<text class="infrastructure" x="900" y="375">
+
+⬆ Эскалатор
+
+</text>
+
+<text class="infrastructure" x="900" y="410">
+
+🚻 Санузлы
+
+</text>
+
+<text class="infrastructure" x="900" y="445">
+
+ℹ Информация
+
+</text>
+
+{% set colors = {
+
+"Одежда":"#FFE4B5",
+
+"Продукты":"#C8E6C9",
+
+"Для дома":"#D7CCC8",
+
+"Здоровье":"#BBDEFB",
+
+"Красота":"#F8BBD0",
+
+"Спорт":"#C5E1A5",
+
+"Развлечения":"#D1C4E9",
+
+"Ювелирные изделия":"#FFF59D",
+
+"Кафе":"#FFCCBC",
+
+"Электроника":"#B3E5FC",
+
+"Другое":"#ECEFF1"
+
+} %}
+
+{% for org in organizations %}
+
+{% if selected_floor == 1 %}
+
+    {% if loop.index0 == 0 %}
+        {% set x,y,w,h = 60,60,180,90 %}
+    {% elif loop.index0 == 1 %}
+        {% set x,y,w,h = 260,60,180,90 %}
+    {% elif loop.index0 == 2 %}
+        {% set x,y,w,h = 460,60,220,90 %}
+    {% elif loop.index0 == 3 %}
+        {% set x,y,w,h = 710,60,170,90 %}
+    {% elif loop.index0 == 4 %}
+        {% set x,y,w,h = 900,60,220,90 %}
+    {% elif loop.index0 == 5 %}
+        {% set x,y,w,h = 890,495,220,170 %}
+    {% endif %}
+
+{% elif selected_floor == 2 %}
+
+    {% if loop.index0 == 0 %}
+        {% set x,y,w,h = 60,60,180,90 %}
+    {% elif loop.index0 == 1 %}
+        {% set x,y,w,h = 260,60,180,90 %}
+    {% elif loop.index0 == 2 %}
+        {% set x,y,w,h = 470,60,250,90 %}
+    {% elif loop.index0 == 3 %}
+        {% set x,y,w,h = 760,60,170,90 %}
+    {% elif loop.index0 == 4 %}
+        {% set x,y,w,h = 950,60,170,90 %}
+    {% endif %}
+
+{% elif selected_floor == 3 %}
+
+    {% if loop.index0 == 0 %}
+        {% set x,y,w,h = 60,60,180,90 %}
+    {% elif loop.index0 == 1 %}
+        {% set x,y,w,h = 260,60,220,90 %}
+    {% elif loop.index0 == 2 %}
+        {% set x,y,w,h = 520,60,230,90 %}
+    {% elif loop.index0 == 3 %}
+        {% set x,y,w,h = 790,60,170,90 %}
+    {% elif loop.index0 == 4 %}
+        {% set x,y,w,h = 980,60,150,90 %}
+    {% endif %}
+
+{% endif %}
+
+<g
+class="shop"
+
+data-name="{{ org.name }}"
+data-category="{{ org.category.name }}"
+data-room="{{ org.room }}"
+data-hours="{{ org.working_hours }}"
+data-phone="{{ org.phone }}"
+data-desc="{{ org.description }}"
+data-link="{{ url_for('shop_details', organization_id=org.id) }}"
+
+onclick="showShopInfo(this)">
+
+<rect
+
+x="{{ x }}"
+y="{{ y }}"
+width="{{ w }}"
+height="{{ h }}"
+rx="8"
+
+fill="{{ colors.get(org.category.name,'#ECEFF1') }}"
+stroke="#6c757d"
+stroke-width="2"/>
+
+{% if org.logo %}
+
+<image
+
+href="{{ url_for('static', filename='images/' ~ org.logo) }}"
+
+x="{{ x + (w-60)/2 }}"
+y="{{ y+12 }}"
+
+width="60"
+height="40"/>
+
+<text
+
+x="{{ x+w/2 }}"
+y="{{ y+h-12 }}"
+
+text-anchor="middle"
+
+class="shop-name">
+
+{{ org.name }}
+
+</text>
+
+{% else %}
+
+<text
+
+x="{{ x+w/2 }}"
+y="{{ y+h/2 }}"
+
+text-anchor="middle"
+
+class="shop-name">
+
+{{ org.name }}
+
+</text>
+
+{% endif %}
+
+<text
+
+x="{{ x+w-8 }}"
+y="{{ y+14 }}"
+
+text-anchor="end"
+
+class="shop-room">
+
+№{{ org.room }}
+
+</text>
+
+</g>
+
+{% endfor %}
+
+</svg>
+
+</div>
+
+<div class="legend">
+
+<div class="legend-item">
+<div class="legend-color" style="background:#FFE4B5"></div>
+Одежда
+</div>
+
+<div class="legend-item">
+<div class="legend-color" style="background:#BBDEFB"></div>
+Здоровье
+</div>
+
+<div class="legend-item">
+<div class="legend-color" style="background:#C8E6C9"></div>
+Продукты
+</div>
+
+<div class="legend-item">
+<div class="legend-color" style="background:#B3E5FC"></div>
+Электроника
+</div>
+
+<div class="legend-item">
+<div class="legend-color" style="background:#D1C4E9"></div>
+Развлечения
+</div>
+
+<div class="legend-item">
+<div class="legend-color" style="background:#C5E1A5"></div>
+Спорт
+</div>
+
+<div class="legend-item">
+<div class="legend-color" style="background:#F8BBD0"></div>
+Красота
+</div>
+
+<div class="legend-item">
+<div class="legend-color" style="background:#D7CCC8"></div>
+Для дома
+</div>
+
+<div class="legend-item">
+<div class="legend-color" style="background:#FFCCBC"></div>
+Кафе
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===========================================
+МОДАЛЬНОЕ ОКНО МАГАЗИНА
+============================================ -->
+
+<div
+class="modal fade"
+id="shopModal"
+tabindex="-1"
+aria-hidden="true">
+
+<div class="modal-dialog modal-lg modal-dialog-centered">
+
+<div class="modal-content border-0 shadow">
+
+<div class="modal-header bg-primary text-white">
+
+<h4
+class="modal-title fw-bold"
+id="modalShopName">
+
+Название магазина
+
+</h4>
+
+<button
+type="button"
+class="btn-close btn-close-white"
+data-bs-dismiss="modal">
+
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<div class="row">
+
+<div class="col-md-4 text-center">
+
+<img
+
+id="modalShopLogo"
+
+src=""
+
+class="img-fluid mb-3"
+
+style="max-height:140px;">
+
+</div>
+
+<div class="col-md-8">
+
+<table class="table table-borderless">
+
+<tr>
+
+<th width="170">
+
+Категория
+
+</th>
+
+<td id="modalShopCategory"></td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Помещение
+
+</th>
+
+<td id="modalShopRoom"></td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Режим работы
+
+</th>
+
+<td id="modalShopHours"></td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Телефон
+
+</th>
+
+<td id="modalShopPhone"></td>
+
+</tr>
+
+</table>
+
+<hr>
+
+<h6>
+
+Описание
+
+</h6>
+
+<p
+id="modalShopDescription"
+class="text-secondary">
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<a
+
+id="modalShopButton"
+
+href="#"
+
+class="btn btn-primary">
+
+Подробнее о магазине
+
+</a>
+
+<button
+
+class="btn btn-secondary"
+
+data-bs-dismiss="modal">
+
+Закрыть
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// ==========================================
+// Открытие информации о магазине
+// ==========================================
+
+function showShopInfo(shop){
+
+    const name = shop.dataset.name;
+    const category = shop.dataset.category;
+    const room = shop.dataset.room;
+    const hours = shop.dataset.hours;
+    const phone = shop.dataset.phone;
+    const desc = shop.dataset.desc;
+    const link = shop.dataset.link;
+
+    document.getElementById("modalShopName").textContent = name;
+
+    document.getElementById("modalShopCategory").textContent = category;
+
+    document.getElementById("modalShopRoom").textContent = room;
+
+    document.getElementById("modalShopHours").textContent = hours;
+
+    document.getElementById("modalShopPhone").textContent = phone;
+
+    document.getElementById("modalShopDescription").textContent = desc;
+
+    document.getElementById("modalShopButton").href = link;
+
+    // ----------------------------
+    // Логотип
+    // ----------------------------
+
+    const img = shop.querySelector("image");
+
+    const modalLogo = document.getElementById("modalShopLogo");
+
+    if(img){
+
+        modalLogo.src = img.getAttribute("href");
+
+        modalLogo.style.display = "block";
+
+    }
+    else{
+
+        modalLogo.style.display = "none";
+
+    }
+
+    const modal = new bootstrap.Modal(
+        document.getElementById("shopModal")
+    );
+
+    modal.show();
+
+}
+
+// ==========================================
+// Анимация появления карты
+// ==========================================
+
+window.addEventListener("load", function(){
+
+    document.querySelectorAll(".shop").forEach(function(shop, index){
+
+        shop.style.opacity = "0";
+
+        shop.style.transform = "translateY(25px)";
+
+        setTimeout(function(){
+
+            shop.style.transition =
+                "all .35s ease";
+
+            shop.style.opacity = "1";
+
+            shop.style.transform =
+                "translateY(0)";
+
+        }, index * 60);
+
+    });
+
+});
+
+// ==========================================
+// Подсветка магазина при наведении
+// ==========================================
+
+document.querySelectorAll(".shop").forEach(function(shop){
+
+    shop.addEventListener("mouseenter", function(){
+
+        const rect = shop.querySelector("rect");
+
+        rect.setAttribute("stroke-width", "4");
+
+    });
+
+    shop.addEventListener("mouseleave", function(){
+
+        const rect = shop.querySelector("rect");
+
+        rect.setAttribute("stroke-width", "2");
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

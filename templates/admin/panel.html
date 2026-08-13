@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}
+Панель администратора
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="mb-0">
+            Панель администратора
+        </h1>
+
+        <a href="{{ url_for('admin_logout') }}"
+        class="btn btn-outline-danger">
+            Выйти
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm text-center p-4">
+
+                <h3>
+
+                    🏬
+
+                </h3>
+
+                <h5>
+
+                    Магазины
+
+                </h5>
+
+                <a href="/admin/organizations"
+                   class="btn btn-primary mt-3">
+
+                    Открыть
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm text-center p-4">
+
+                <h3>
+
+                    📰
+
+                </h3>
+
+                <h5>
+
+                    Новости
+
+                </h5>
+
+                <a href="/admin/news"
+                   class="btn btn-primary mt-3">
+
+                    Открыть
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

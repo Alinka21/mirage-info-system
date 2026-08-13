@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ organization.name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+```
+<div class="row">
+
+    <div class="col-md-4">
+
+        {% if organization.image %}
+
+        <img
+            src="{{ url_for('static', filename='images/organizations/' ~ organization.image) }}"
+            class="img-fluid rounded shadow"
+            alt="{{ organization.name }}">
+
+        {% else %}
+
+        <img
+            src="{{ url_for('static', filename='images/no-image.png') }}"
+            class="img-fluid rounded shadow"
+            alt="Нет изображения">
+
+        {% endif %}
+
+    </div>
+
+    <div class="col-md-8">
+
+        <h1>
+            {{ organization.name }}
+        </h1>
+
+        <hr>
+
+        <p>
+            {{ organization.description }}
+        </p>
+
+        <p>
+            <strong>Кабинет:</strong>
+            {{ organization.room }}
+        </p>
+
+        <p>
+            <strong>Режим работы:</strong>
+            {{ organization.working_hours }}
+        </p>
+
+        {% if organization.phone %}
+
+        <p>
+            <strong>Телефон:</strong>
+            {{ organization.phone }}
+        </p>
+
+        {% endif %}
+
+        {% if organization.website %}
+
+        <a
+            href="{{ organization.website }}"
+            target="_blank"
+            class="btn btn-primary">
+
+            Перейти на сайт
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

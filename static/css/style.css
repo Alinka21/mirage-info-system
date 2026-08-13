@@ -1,0 +1,340 @@
+body{
+
+    background:#f5f5f5;
+
+}
+
+.slider-image{
+
+    height:650px;
+
+    object-fit:cover;
+
+    filter:brightness(45%);
+
+}
+
+.carousel-caption {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    z-index:10;
+}
+
+.carousel-caption h1 {
+    color: #ffffff;
+    font-size: 64px;
+    font-weight: 700;
+    text-shadow: 2px 2px 15px rgba(0,0,0,.8);
+}
+
+.carousel-caption p {
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0,0,0,.8);
+}
+
+.btn-primary{
+
+    padding:12px 35px;
+
+}
+
+.news-section{
+
+    padding:70px 0;
+
+    background:#f8f9fa;
+
+}
+
+.section-title{
+
+    font-size:36px;
+
+    text-align:center;
+
+    margin-bottom:50px;
+
+    font-weight:700;
+
+}
+
+.news-card{
+
+    background:white;
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.news-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.news-card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+}
+
+.news-content{
+
+    padding:25px;
+
+}
+
+.news-content small{
+
+    color:#777;
+
+}
+
+.news-content h4{
+
+    margin:15px 0;
+
+    font-size:22px;
+
+}
+
+.news-content p{
+
+    color:#666;
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#f5f6fa;
+
+    font-family:Segoe UI, sans-serif;
+
+}
+
+/* ---------------- Шапка ---------------- */
+
+.header{
+
+    background:white;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:999;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+}
+
+.navbar{
+
+    min-height:80px;
+
+}
+
+.navbar-brand{
+
+    font-size:30px;
+
+    color:#1f2f5c !important;
+
+}
+
+.nav-link{
+
+    color:#444 !important;
+
+    margin-left:25px;
+
+    font-weight:600;
+
+}
+
+.nav-link:hover{
+
+    color:#2458d3 !important;
+
+}
+
+/* ---------------- Подвал ---------------- */
+
+footer{
+
+    background:#1f2f5c;
+
+    color:white;
+
+    margin-top:80px;
+
+    padding:50px 0;
+
+}
+
+.shops-section{
+
+    padding:80px 0;
+
+}
+
+.shop-card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    margin-bottom:25px;
+
+    transition:.3s;
+
+}
+
+.shop-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.about-section{
+
+    padding:90px 0;
+
+    background:white;
+
+}
+
+.about-section img{
+
+    border-radius:20px;
+
+}
+
+.about-section p{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    color:#555;
+
+}
+
+.news-text{
+
+    font-size:18px;
+
+    line-height:1.9;
+
+    color:#555;
+
+    text-align:justify;
+
+}
+
+.map-container{
+
+    position:relative;
+
+    display:inline-block;
+
+}
+
+.map-point{
+
+    position:absolute;
+
+    width:18px;
+
+    height:18px;
+
+    background:#dc3545;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    border:3px solid white;
+
+    transition:.2s;
+
+}
+
+.map-point:hover{
+
+    transform:scale(1.4);
+
+    background:#0d6efd;
+
+}
+
+.map-svg-wrapper{
+
+    width:100%;
+
+    max-width:900px;
+
+}
+
+.map-svg{
+
+    width:100%;
+
+    height:auto;
+
+}
+
+.map-svg-box{
+
+    cursor:pointer;
+
+    transition:.15s;
+
+}
+
+.map-svg-box:hover{
+
+    filter:brightness(0.95);
+
+    stroke-width:2;
+
+}
+
+.map-svg-title{
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.map-svg-subtitle{
+
+    font-size:12px;
+
+}
+
+.map-svg-box rect {
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,.15));
+}

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}
+Управление магазинами
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1>
+
+            Управление магазинами
+
+        </h1>
+
+        <a href="/admin/organizations/add"
+           class="btn btn-success">
+
+            ➕ Добавить магазин
+
+        </a>
+
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Название</th>
+
+                <th>Категория</th>
+
+                <th>Этаж</th>
+
+                <th>Кабинет</th>
+
+                <th width="180">
+
+                    Действия
+
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for organization in organizations %}
+
+            <tr>
+
+                <td>
+
+                    {{ organization.id }}
+
+                </td>
+
+                <td>
+
+                    {{ organization.name }}
+
+                </td>
+
+                <td>
+
+                    {{ organization.category.name }}
+
+                </td>
+
+                <td>
+
+                    {{ organization.floor.number }}
+
+                </td>
+
+                <td>
+
+                    {{ organization.room }}
+
+                </td>
+
+                <td>
+
+                    <a
+                        href="/admin/organizations/edit/{{ organization.id }}"
+                        class="btn btn-primary btn-sm">
+
+                        Изменить
+
+                    </a>
+
+                    <a
+                        href="/admin/organizations/delete/{{ organization.id }}"
+                        class="btn btn-danger btn-sm">
+
+                        Удалить
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

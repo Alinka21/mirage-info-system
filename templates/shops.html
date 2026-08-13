@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}
+Магазины
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h1 class="mb-4">
+        Магазины ТЦ «Мираж»
+    </h1>
+
+    <!-- Поиск -->
+
+    <form method="GET" class="mb-4">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Введите название магазина..."
+                value="{{ search }}">
+
+            <button
+                class="btn btn-primary"
+                type="submit">
+
+                <i class="bi bi-search"></i>
+                Найти
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- Категории -->
+
+    <div class="mb-4">
+
+        <strong>Категория:</strong>
+
+        <a href="{{ url_for('shops') }}"
+           class="btn btn-outline-secondary btn-sm m-1">
+
+            Все
+
+        </a>
+
+        {% for category in categories %}
+
+        <a href="{{ url_for('shops',
+                            category=category.id,
+                            search=search) }}"
+           class="btn {% if selected_category == category.id %}btn-primary{% else %}btn-outline-primary{% endif %} btn-sm m-1">
+
+            {{ category.name }}
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Карточки -->
+
+    <div class="row g-4">
+
+        {% for organization in organizations %}
+
+        <div class="col-lg-4 col-md-6">
+
+            <a href="{{ url_for('shop_details', organization_id=organization.id) }}"
+               class="text-decoration-none text-dark">
+
+                <div class="card h-100 shadow-sm border-0">
+
+                    {% if organization.image %}
+
+                    <img
+                        src="{{ url_for('static', filename='images/organizations/' ~ organization.image) }}"
+                        class="card-img-top"
+                        alt="{{ organization.name }}"
+                        style="height:220px; object-fit:cover;">
+
+                    {% else %}
+
+                    <img
+                        src="{{ url_for('static', filename='images/no-image.png') }}"
+                        class="card-img-top"
+                        alt="Нет изображения"
+                        style="height:220px; object-fit:cover;">
+
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold">
+
+                            {{ organization.name }}
+
+                        </h5>
+
+                        <p class="text-muted">
+
+                            {{ organization.description }}
+
+                        </p>
+
+                        <hr>
+
+                        <p class="mb-1">
+                            <strong>Категория:</strong>
+                            {{ organization.category.name }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Этаж:</strong>
+                            {{ organization.floor.number }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Помещение:</strong>
+                            {{ organization.room }}
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Время работы:</strong>
+                            {{ organization.working_hours }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

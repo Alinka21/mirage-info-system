@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}
+Добавление магазина
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h1 class="mb-4">
+
+        Добавление магазина
+
+    </h1>
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Название
+
+            </label>
+
+            <input
+                class="form-control"
+                name="name"
+                required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Описание
+
+            </label>
+
+            <textarea
+                class="form-control"
+                rows="4"
+                name="description"></textarea>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Кабинет
+
+                </label>
+
+                <input
+                    class="form-control"
+                    name="room">
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Режим работы
+
+                </label>
+
+                <input
+                    class="form-control"
+                    name="working_hours">
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Телефон
+
+                </label>
+
+                <input
+                    class="form-control"
+                    name="phone">
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Сайт
+
+                </label>
+
+                <input
+                    class="form-control"
+                    name="website">
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Изображение
+
+            </label>
+
+            <input
+                class="form-control"
+                name="image"
+                placeholder="qcinema.jpg">
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+
+                Логотип
+
+            </label>
+
+            <input
+                class="form-control"
+                name="logo"
+                placeholder="logo.png">
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Категория
+
+                </label>
+
+                <select
+                    class="form-select"
+                    name="category_id">
+
+                    {% for category in categories %}
+
+                    <option value="{{ category.id }}">
+
+                        {{ category.name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+
+                    Этаж
+
+                </label>
+
+                <select
+                    class="form-select"
+                    name="floor_id">
+
+                    {% for floor in floors %}
+
+                    <option value="{{ floor.id }}">
+
+                        {{ floor.number }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <button
+            class="btn btn-success">
+
+            Сохранить
+
+        </button>
+
+        <a
+            href="{{ url_for('admin_organizations') }}"
+            class="btn btn-secondary">
+
+            Отмена
+
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

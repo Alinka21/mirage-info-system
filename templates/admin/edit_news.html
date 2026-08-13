@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Редактирование новостей{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<h2>Редактирование новостей</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label>Заголовок</label>
+<input class="form-control" name="title" value="{{ news.title }}" required>
+
+<br>
+
+<label>Краткое описание</label>
+<textarea class="form-control" rows="3" name="short_description">{{ news.short_description }}</textarea>
+
+<br>
+
+<label>Полный текст</label>
+<textarea class="form-control" rows="8" name="content">{{ news.content }}</textarea>
+
+<br>
+
+<label>Изображение</label>
+{% if news.image %}
+<p class="mb-1">Текущее изображение: {{ news.image }}</p>
+{% endif %}
+<input type="file" class="form-control" name="image">
+<small class="text-muted">Оставьте пустым, чтобы сохранить текущее изображение.</small>
+
+<br>
+
+<label>Дата</label>
+<input type="date" class="form-control" name="created_at" value="{{ news.created_at.strftime('%Y-%m-%d') }}">
+
+<br>
+
+<button class="btn btn-success">Сохранить</button>
+<a href="/admin/news" class="btn btn-secondary">Отмена</a>
+
+</form>
+
+</div>
+
+{% endblock %}

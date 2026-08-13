@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}
+Новости
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1 class="section-title">
+
+        Новости
+
+    </h1>
+
+    <p class="section-subtitle">
+
+        Последние события торгового центра «Мираж»
+
+    </p>
+
+    <div class="row">
+
+        {% for news in news_list %}
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="news-card">
+
+                <img
+                    src="{{ url_for('static', filename='images/news/' ~ news.image) }}"
+                    class="card-img-top"
+                    alt="{{ news.title }}">
+
+                <div class="news-content">
+
+                    <small>
+
+                        {{ news.created_at.strftime('%d.%m.%Y') }}
+
+                    </small>
+
+                    <h4>
+
+                        {{ news.title }}
+
+                    </h4>
+
+                    <p>
+
+                        {{ news.short_description }}
+
+                    </p>
+
+                    <a
+                        href="{{ url_for('news_detail', news_id=news.id) }}"
+                        class="btn btn-outline-primary btn-sm mt-2">
+
+                        Читать полностью
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

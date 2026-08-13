@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Удаление новости
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="card">
+
+<div class="card-body">
+
+<h2 class="text-danger">
+
+Удаление новости
+
+</h2>
+
+<hr>
+
+<p>
+
+Удалить новость
+
+<strong>
+
+{{ news.title }}
+
+</strong>?
+
+</p>
+
+<form method="POST">
+
+<button
+class="btn btn-danger">
+
+Удалить
+
+</button>
+
+<a
+href="/admin/news"
+class="btn btn-secondary">
+
+Отмена
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

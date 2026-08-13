@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}
+Удаление магазина
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h2 class="text-danger">
+
+                Удаление магазина
+
+            </h2>
+
+            <hr>
+
+            <p>
+
+                Вы действительно хотите удалить магазин
+
+                <strong>
+
+                    {{ organization.name }}
+
+                </strong>?
+
+            </p>
+
+            <form method="POST">
+
+                <button
+                    class="btn btn-danger">
+
+                    Да, удалить
+
+                </button>
+
+                <a
+                    href="{{ url_for('admin_organizations') }}"
+                    class="btn btn-secondary">
+
+                    Отмена
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
